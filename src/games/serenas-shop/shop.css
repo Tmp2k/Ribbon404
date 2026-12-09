@@ -41,6 +41,24 @@
 .ss-bubble {background:white;border-radius:16px;padding:12px;max-width:180px}
 .ss .ss-bin {position:sticky;bottom:0;width:100%;background:#f8d8e2;border:2px dashed #bd8297}.ss .ss-bin.active{background:#fff0b8}
 @media(max-width:500px){.ss header{padding-inline:8px}.ss header button,.ss header a{padding:7px}.ss-brand svg{width:23px}.ss header>div{gap:5px}.ss-card small{letter-spacing:0}.ss .ss-card{padding:4px}.ss-starters{gap:4px}.ss-book p{font-size:14px}}
-@keyframes serenaBrowse {0%,20%{transform:translateX(-30px)}55%,75%{transform:translateX(80px)}100%{transform:translateX(-30px)}}
-.ss-shopper {animation:serenaBrowse 12s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.ss-shopper{animation:none}}
+ .ss-shopper {transition-property:transform;transition-timing-function:linear}
+@keyframes serenaStep {
+  from {transform:rotate(-19deg) translateY(-2px)}
+  to {transform:rotate(19deg) translateY(1px)}
+}
+.ss-walking .ss-foot-first,.ss-walking .ss-foot-second {
+  transform-box:fill-box;
+  transform-origin:center top;
+  animation:serenaStep .26s ease-in-out infinite alternate;
+}
+.ss-walking .ss-foot-second {animation-direction:alternate-reverse}
+@media(prefers-reduced-motion:reduce){
+  .ss-walking .ss-foot-first,.ss-walking .ss-foot-second {animation:none}
+  .ss-shopper {transition:none;transform:none!important}
+}
+.ss-profile .ss-foot-first,.ss-profile .ss-foot-second,.ss-profile-arm {
+  transform-box:view-box;
+  transform-origin:0 0;
+}
+.ss-profile-arm {animation:serenaStep .26s ease-in-out infinite alternate-reverse}
+@media(prefers-reduced-motion:reduce){.ss-profile-arm{animation:none}}

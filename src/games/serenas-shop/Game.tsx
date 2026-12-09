@@ -22,7 +22,11 @@ export default function Game(){
  if(save?.room!=='shop'||!awake)return
  let n=0;const timer=window.setInterval(()=>note([523,659,784,659,587,698,880,698][n++%8],.8,.012),940);return()=>clearInterval(timer)},[muted,hidden,awake,save?.room])
  useEffect(()=>()=>{void audio.current?.close()},[])
- function open(name:string){unlock();say('');setDrag('');tryLook(null);show(name)}
+ function open(name:string){
+   unlock()
+   if(name==='Bedroom'){room('home');return}
+   say('');setDrag('');tryLook(null);show(name)
+ }
  function close(){show('');say('');tryLook(null);setDrag('')}
  function add(id:string){if(!save)return;if(!cart){say('Collect a pink trolley first.');return}if(basket.includes(id)||save.owned.includes(id))return
  setBasket(prev=>prev.includes(id)?prev:[...prev,id]);note(784);say(find(id).name+' added.')}
@@ -37,7 +41,7 @@ export default function Game(){
  <header><span className="ss-brand"><Ribbon/> Serena’s Shop</span><div>{save&&<b>★ {save.stars.toLocaleString()}</b>}<button onClick={toggleMute}>♫ {muted?'Off':'On'}</button><Link to="/">Exit</Link></div></header>
  {!save?<section className="ss-book"><div className="ss-awning"/><div className="ss-tag">STARTER CATALOGUE</div><h1>Serena’s Shop</h1><p>Pick your first outfit for a day at the boutique.</p><div className="ss-starters">{items.slice(0,3).map((i,n)=><button key={i.id} aria-pressed={chosen===i.id} className={'ss-card tone'+n} onClick={()=>{choose(i.id);note(660)}}><div className="ss-portrait"><span aria-hidden="true">✧</span><Avatar look={[i.id]}/><i aria-hidden="true">✧</i></div><strong>{i.name}</strong><small>{chosen===i.id?'♥ Selected':'Choose outfit'}</small></button>)}</div><button className="ss-primary" onClick={()=>{unlock();setSave({stars:1000,owned:[chosen],look:[chosen],stored:[],room:'shop'})}}>Enter the boutique →</button></section>:<>
  <World key={save.room} look={save.look} bedroom={save.room==='home'} cart={cart} open={open} stopped={!!panel||hidden}/>
- <footer><span>{save.room==='home'?'My bedroom':'Serena’s boutique'} · <span className="ss-keyhint">WASD to walk · </span>Tap a station</span>{save.room==='shop'&&<button onClick={()=>open('Pink trolley')}>🛒 {basket.length}</button>}</footer>
+ <footer><span>{save.room==='home'?'My bedroom':'Serena’s boutique'} · <span className="ss-keyhint">WASD to walk · </span>{save.room==='home'?'Tap the furniture':'Tap a station'}</span>{save.room==='shop'&&<button onClick={()=>open('Pink trolley')}>🛒 {basket.length}</button>}</footer>
  {panel&&<div className="ss-veil"><section className="ss-sheet" role="dialog" aria-modal="true" aria-label={panel}><div className="ss-sheethead"><h2>{panel}</h2>{scan<0&&panel!=='Receipt'&&<button aria-label="Close" onClick={close}>×</button>}</div>
  {shopping&&<p>Drag a find to your trolley, or tap it to add.</p>}
  {(fitting||panel==='Cashier'||panel==='Receipt')&&<div className="ss-fitting"><Avatar look={preview||save.look} clerk={!fitting}/>{!fitting&&<p className="ss-bubble">{panel==='Receipt'?message:scan>=0?'Beep! '+find(basket[Math.min(scan,basket.length-1)]).name:'Welcome, lovely! Ready to check out?'}</p>}</div>}
