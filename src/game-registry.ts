@@ -11,4 +11,17 @@ export interface GameEntry {
   creator: string
 }
 
-export const games: readonly GameEntry[] = []
+import bunnyIcon from './games/bunny-hop/assets/icon.svg'
+import bunnyBanner from './games/bunny-hop/assets/banner.svg'
+
+export const games: readonly GameEntry[] = [
+  {
+    slug: 'bunny-hop',
+    title: 'Bunny Hop',
+    description: 'Hop over garden surprises and see how far you can go!',
+    category: 'arcade',
+    icon: bunnyIcon,
+    image: bunnyBanner,
+    creator: 'Tmp2k',
+  },
+]
