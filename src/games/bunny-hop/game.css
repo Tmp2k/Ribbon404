@@ -13,7 +13,7 @@
 .bunny-hint{color:#c3d6ca}
 .bunny-board{position:absolute;inset:0;border:0;border-radius:0;overflow:hidden;box-shadow:none;touch-action:manipulation}
 .bunny-board canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
-.bunny-controls{position:absolute;right:max(28px,env(safe-area-inset-right));bottom:max(112px,calc(96px + env(safe-area-inset-bottom)))}
+.bunny-controls{position:absolute;right:max(28px,env(safe-area-inset-right));bottom:max(42px,calc(32px + env(safe-area-inset-bottom)))}
 .hop-button{border:2px solid #fff3c8;border-radius:50%;width:88px;height:88px;background:#e8737f;color:white;padding:12px;font:700 16px "Space Mono",monospace;box-shadow:0 7px 0 #ad4e63,0 12px 24px #101f3866;touch-action:manipulation}
 .hop-button:active{transform:translateY(4px);box-shadow:0 3px 0 #ad4e63}
 .bunny-actions{position:absolute;z-index:2;inset:auto 0 0;min-height:76px;padding:0 max(22px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(22px,env(safe-area-inset-left));background:#182b40e8;border-top:1px solid #314b5c}
@@ -21,4 +21,4 @@
 .bunny-actions a{padding:9px 12px;border:1px solid #62736c;border-radius:999px}
 .bunny-page button:focus-visible,.bunny-page a:focus-visible{outline:3px solid #ffe58d;outline-offset:3px}
 .bunny-page button:disabled{opacity:.48;cursor:default}
-@media(max-width:600px){.bunny-top{height:64px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.bunny-title{gap:5px}.bunny-title h1{font-size:14px}.bunny-title span{font-size:16px}.bunny-back{font-size:11px;padding:8px}.bunny-sound{padding:8px}.bunny-scoreline{top:calc(72px + env(safe-area-inset-top));font-size:10px;padding:10px 12px}.bunny-hint{display:none}.bunny-controls{right:max(18px,env(safe-area-inset-right));bottom:max(96px,calc(86px + env(safe-area-inset-bottom)))}.hop-button{width:72px;height:72px;font-size:14px}.bunny-actions{min-height:68px}.bunny-actions>span{display:none}.bunny-actions button{padding:9px}}
+@media(max-width:600px){.bunny-top{height:64px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.bunny-title{gap:5px}.bunny-title h1{font-size:14px}.bunny-title span{font-size:16px}.bunny-back{font-size:11px;padding:8px}.bunny-sound{padding:8px}.bunny-scoreline{top:calc(72px + env(safe-area-inset-top));font-size:10px;padding:10px 12px}.bunny-hint{display:none}.bunny-controls{right:max(18px,env(safe-area-inset-right));bottom:max(39px,calc(30px + env(safe-area-inset-bottom)))}.hop-button{width:72px;height:72px;font-size:14px}.bunny-actions{min-height:68px}.bunny-actions>span{display:none}.bunny-actions button{padding:9px}}

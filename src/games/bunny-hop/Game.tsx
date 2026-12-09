@@ -38,7 +38,8 @@ export default function BunnyHop() {
     let previous = 0
     let width = 800
     let height = 390
-    const ground = () => height - (width < 600 ? 112 : 88)
+    const playfieldBottom = () => height - (width < 600 ? 156 : 118)
+    const ground = () => Math.round(height * .68)
     let audio: AudioContext | null = null
 
     const chirp = (frequency: number, duration: number, type: OscillatorType, volume: number, slide = 0) => {
@@ -152,6 +153,12 @@ export default function BunnyHop() {
           ctx.fillStyle = item.accent; ctx.beginPath(); ctx.arc(obstacle.x + 12, y - 25, 4, 0, Math.PI * 2); ctx.fill()
         }
       }
+      ctx.fillStyle = '#35665a'
+      ctx.fillRect(0, playfieldBottom(), width, height - playfieldBottom())
+      ctx.fillStyle = '#284f4a'
+      ctx.fillRect(0, playfieldBottom(), width, 4)
+      ctx.fillStyle = '#9bcbb0'
+      for (let x = 18; x < width; x += 32) ctx.fillRect(x, playfieldBottom() + 12 + (x % 19), 4, 3)
       drawBunny(105, ground(), game.started && !game.over)
       ctx.fillStyle = '#fffdf5'; ctx.font = 'bold 20px "Space Mono", monospace'; ctx.textAlign = 'right'
       ctx.fillText(`SCORE  ${Math.floor(game.score).toString().padStart(5, '0')}`, width - 22, 36)
