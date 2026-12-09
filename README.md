@@ -182,6 +182,8 @@ Add the entry to the games array and export the game component as the default ex
 
 ## Independent game interfaces
 
+The arcade homepage is a game launcher, equivalent to the main menu of a collection of standalone games. Launching a game replaces the launcher completely with a full-viewport experience. Although games share one React application, each should feel like a separate application to the player.
+
 Each game is an independent visual experience and controls its entire interface, including:
 
 - Gameplay.
@@ -197,13 +199,13 @@ Each game is an independent visual experience and controls its entire interface,
 
 There is no shared game shell, persistent application header, sidebar, footer or navigation bar.
 
-The application root provides routing and shared non-visual functionality only.
+The application root provides routing and shared non-visual functionality only. Game routes occupy the full available browser viewport, without launcher chrome, content-width constraints, outer margins or inherited launcher styling. Full-viewport presentation does not require the browser Fullscreen API; immersive browser fullscreen may be offered optionally.
 
 Every game implements its own Exit action and access to the global mute preference.
 
 There is no prescribed visual design or placement for these controls.
 
-Games may reuse individual utilities or components where useful, but are not required to share a visual design system.
+Games may reuse individual utilities or components where useful, but do not inherit a visual design system from the launcher or other games.
 
 ## Global audio preference
 
@@ -233,9 +235,9 @@ Tailwind CSS is the primary styling system for the application and game interfac
 
 Individual games may also use conventional CSS, CSS animations, SVG, Canvas or game-engine rendering where appropriate.
 
-Games may have completely different visual styles.
+Each game has its own art direction, typography, colour palette, backgrounds, interface styling and visual atmosphere, selected to suit its concept and genre. Retro styling is not a project-wide default. When no style is specified, the game's creative brief determines its visual identity independently of the launcher and existing games.
 
-Global styles must not interfere with individual game layouts or rendering.
+Scope launcher-specific styles, fonts and theme tokens to the launcher. Scope game-specific styles and fonts to their respective games. Global styles should provide only neutral technical foundations and must not impose typography, colours, decorative styling, layout constraints or a visual theme on games.
 
 ## Supported game types
 
