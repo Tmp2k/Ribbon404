@@ -3,6 +3,7 @@ import { games } from '../game-registry'
 import { Controller, Speaker } from '../shared/Icons'
 import { useAudio } from '../shared/audio/audio'
 import cartridge from '../shared/assets/cartridge.png'
+import '../arcade.css'
 
 export const Route = createFileRoute('/')({ component: Arcade })
 
