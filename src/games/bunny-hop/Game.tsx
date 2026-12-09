@@ -8,9 +8,9 @@ type Obstacle = { x: number; kind: number }
 type Puff = { x: number; y: number; life: number }
 const STORE = 'ribbon404:game:bunny-hop:high-score'
 const kinds = [
-  { width: 25, height: 31, color: '#f59b62', accent: '#ffe59b', label: 'a garden mushroom' },
-  { width: 39, height: 25, color: '#72bd65', accent: '#b5e57d', label: 'a leafy bush' },
-  { width: 23, height: 40, color: '#9879d1', accent: '#ddc7ff', label: 'a flower' },
+  { width: 25, height: 31, color: '#f59b62', accent: '#ffe59b' },
+  { width: 39, height: 25, color: '#72bd65', accent: '#b5e57d' },
+  { width: 23, height: 40, color: '#9879d1', accent: '#ddc7ff' },
 ]
 
 export default function BunnyHop() {
@@ -26,7 +26,6 @@ export default function BunnyHop() {
   const [started, setStarted] = useState(false)
   const [gameOver, setGameOver] = useState(false)
   const [score, setScore] = useState(0)
-  const gameStateRef = useRef({ started: false, over: false })
   const gameRef = useRef({ started: false, over: false, score: 0, time: 0, spawn: 0, speed: 250, jump: 0, velocity: 0, obstacles: [] as Obstacle[], puffs: [] as Puff[] })
   useEffect(() => { mutedRef.current = muted }, [muted])
   useEffect(() => { pausedRef.current = paused }, [paused])
@@ -76,10 +75,10 @@ export default function BunnyHop() {
       if (game.over) {
         game.started = true; game.over = false; game.score = 0; game.time = 0; game.speed = 250; game.spawn = 0; game.jump = 0; game.velocity = 0; game.obstacles = []; game.puffs = []
         chirp(560, .1, 'sine', .075, 760)
-        setScore(0); setStarted(true); setGameOver(false); gameStateRef.current = { started: true, over: false }
+        setScore(0); setStarted(true); setGameOver(false)
         return
       }
-      if (!game.started) { game.started = true; setStarted(true); setGameOver(false); gameStateRef.current = { started: true, over: false }; chirp(480, .1, 'sine', .07, 680) }
+      if (!game.started) { game.started = true; setStarted(true); setGameOver(false); chirp(480, .1, 'sine', .07, 680) }
       if (game.jump === 0) {
         game.velocity = 550
         game.puffs.push({ x: 105, y: ground(), life: .35 })
@@ -168,7 +167,6 @@ export default function BunnyHop() {
 
     const finish = () => {
       game.over = true; game.started = false
-      gameStateRef.current = { started: false, over: true }
       setStarted(false); setGameOver(true)
       const score = Math.floor(game.score)
       if (score > bestRef.current) {

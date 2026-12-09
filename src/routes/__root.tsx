@@ -1,4 +1,4 @@
-import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
+﻿import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
 import { AudioProvider } from '../shared/audio/audio'
 
 export const Route = createRootRoute({

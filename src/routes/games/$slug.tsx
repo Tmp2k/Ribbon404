@@ -14,5 +14,5 @@ export const Route = createFileRoute('/games/$slug')({
 
 function GameRoute() {
   const Game = components.get(Route.useParams().slug)!
-  return <Suspense fallback={<p>Loading game…</p>}><Game /></Suspense>
+  return <Suspense fallback={<main style={{ position: 'fixed', inset: 0, background: '#16283a' }} aria-label="Loading game" />}><Game /></Suspense>
 }
