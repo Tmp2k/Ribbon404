@@ -135,6 +135,30 @@ Do not impose a shared game shell, persistent header, footer, sidebar or navigat
 
 The application root must not introduce visible interface elements that persist across game routes.
 
+### Full-viewport takeover
+
+Treat the arcade homepage as a game launcher, not a container for gameplay. Every game route must replace the launcher entirely and occupy the full available browser viewport from its first screen through gameplay, menus and game-over screens.
+
+- Do not render games inside launcher panels, cards, constrained content columns or shared visual wrappers.
+- Do not display launcher chrome, branding, navigation or decorative elements within games.
+- Use responsive viewport sizing and account for mobile browser chrome, dynamic viewport heights and safe areas. Avoid unintended outer margins, page scrolling or clipping. Game-specific letterboxing or scrolling is permitted when intentionally required by gameplay.
+- Do not require the browser Fullscreen API to achieve full-viewport presentation. Optional immersive fullscreen may be offered where appropriate.
+- The experience must feel like launching a different application, despite using a shared React runtime.
+
+### Independent art direction
+
+Design every new game as a standalone creative experience.
+
+- Follow the creator's requested visual style when provided, subject to the mandatory content restrictions.
+- When no style is specified, independently choose an art direction based on the game's concept, genre, mechanics and intended atmosphere. Start from a blank creative brief rather than copying the launcher or another game.
+- Select suitable fonts, colours, artwork, backgrounds, layout, controls, interface elements, effects and animations for that particular game. Aim for a cohesive, polished visual identity rather than generic application UI.
+- Do not default to retro, pixel art or the launcher theme. Use those styles only when appropriate to the game or requested by the creator.
+- Do not inherit launcher typography, colours, theme tokens, spacing constraints or decorative styles. Scope launcher styling to the launcher and game styling to its own route or feature; prevent style leakage in both directions.
+- Shared technical foundations, Tailwind utilities and non-visual functionality are permitted. Reuse visual components only when they genuinely suit the individual game's art direction, never to impose consistency across games.
+- Use locally hosted fonts and assets in accordance with the asset rules. Make routine visual decisions independently without burdening the novice creator with technical choices.
+
+Preserve an existing game's established visual identity when modifying it unless the creator requests a change.
+
 ### Navigation and Exit
 
 Every game must provide an explicitly labelled Exit action.
@@ -176,7 +200,7 @@ Do not introduce shared visual controls merely to implement shared behaviour.
 When creating a game:
 
 1. Understand the requested gameplay and creative intent.
-2. Choose the simplest suitable implementation.
+2. Choose the simplest suitable implementation and establish an independent visual direction suited to the game.
 3. Establish concise, observable acceptance criteria.
 4. Implement the game in its own feature directory.
 5. Create its dedicated route.
@@ -329,6 +353,8 @@ Examples:
 
 - The game appears on the arcade homepage.
 - The game opens directly from its URL.
+- The game occupies the available viewport without launcher chrome, inherited launcher styling or unintended outer margins.
+- The game's menus, typography, colours and artwork form a coherent visual identity appropriate to its concept.
 - The player can move using touch and keyboard controls.
 - Collecting an item increases the score.
 - Restarting resets the current session.
@@ -357,7 +383,7 @@ Run broader checks when changing shared infrastructure, dependencies, routing or
 
 Verify production builds when introducing significant changes or new dependencies.
 
-For new games, verify homepage navigation, direct route loading, Exit behaviour and basic gameplay on desktop and mobile-sized viewports.
+For new games, verify homepage navigation, direct route loading, full-viewport takeover, absence of launcher chrome, Exit behaviour and basic gameplay on desktop and mobile-sized viewports. Inspect the rendered game where browser tooling is available to confirm its independent visual identity, responsive layout and absence of unintended clipping or style leakage.
 
 For games with audio, verify that global mute is respected.
 
