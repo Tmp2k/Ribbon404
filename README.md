@@ -104,7 +104,7 @@ Ribbon404/
 │   │   ├── index.tsx
 │   │   ├── attributions.tsx
 │   │   └── games/
-│   │       └── game-name.tsx
+│   │       └── $slug.tsx
 │   ├── games/
 │   │   └── game-name/
 │   │       ├── Game.tsx
@@ -162,33 +162,23 @@ Game routes support direct navigation, browser refreshes and browser history.
 
 The central game registry provides metadata for the arcade homepage.
 
-Each registered game includes:
+Each entry in `src/game-registry.ts` has a unique lowercase kebab-case slug, title, short description, category, icon, wide preview image and creator credit. The slug is the stable game identifier and determines its URL. The creator is a manually entered GitHub username displayed as plain text.
 
-- Unique identifier.
-- Display title.
-- Short description.
-- Game route.
-- Thumbnail or cover artwork.
-- Game category.
-
-Example entry:
+Example entry (with artwork imported from the game's local assets):
 
 ```typescript
 {
-  id: 'star-collector',
+  slug: 'star-collector',
   title: 'Star Collector',
   description: 'Explore space and collect stars!',
-  route: '/games/star-collector',
-  thumbnail: starCollectorThumbnail,
-  category: 'arcade'
+  category: 'arcade',
+  icon: starCollectorIcon,
+  image: starCollectorBanner,
+  creator: 'Tmp2k'
 }
 ```
 
-The homepage automatically generates game panels from the registry.
-
-Adding a game includes creating its route and registering its catalogue entry.
-
-The registry contains lightweight metadata rather than importing complete game implementations.
+Add the entry to the games array and export the game component as the default export of `src/games/<slug>/Game.tsx`. The file-based route at `/games/$slug` gives every registered game its own URL and loads its implementation on demand. The homepage builds game panels from registry metadata alone.
 
 ## Independent game interfaces
 
