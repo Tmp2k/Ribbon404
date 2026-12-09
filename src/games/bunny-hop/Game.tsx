@@ -38,7 +38,7 @@ export default function BunnyHop() {
     let previous = 0
     let width = 800
     let height = 390
-    const ground = () => height - 58
+    const ground = () => height - (width < 600 ? 112 : 88)
     let audio: AudioContext | null = null
 
     const chirp = (frequency: number, duration: number, type: OscillatorType, volume: number, slide = 0) => {
