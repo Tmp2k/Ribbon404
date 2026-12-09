@@ -13,8 +13,19 @@ export interface GameEntry {
 
 import bunnyIcon from './games/bunny-hop/assets/icon.svg'
 import bunnyBanner from './games/bunny-hop/assets/banner.svg'
+import shopIcon from './games/serenas-shop/assets/icon.svg'
+import shopBanner from './games/serenas-shop/assets/banner.svg'
 
 export const games: readonly GameEntry[] = [
+  {
+    slug: 'serenas-shop',
+    title: 'Serena’s Shop',
+    description: 'Fill your pink trolley, try on ribbon-trimmed outfits and dress up at home.',
+    category: 'Dress-up',
+    icon: shopIcon,
+    image: shopBanner,
+    creator: 'Tmp2k',
+  },
   {
     slug: 'bunny-hop',
     title: 'Bunny Hop',
